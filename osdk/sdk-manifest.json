@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-835-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco8350",
+  "ontologySha256": "ba3231702a3f659404a38deaa3977a4be5b96ddbc5d08f96e37f7cece9b85046",
+  "ontologyMetadataSha256": "5a26e32d9fb3dd72b59d237b9fb7bef91eebc1685e47d9deedd2fd68a1a85105",
+  "sdkTreeSha256": "5c796029093a6ed11abfd3a302322ef3679c72dc7b2562bf1082927015b65ecb",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6ff368d7567c7bdb82f65f5635c2fd945c30b0f63cec080241255ed2e0d056b9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "632302b34b2a047ecf83da9ec66cb53ee90c3c5067cc17d2a38e0475bf781433"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "938dffbcecb1164dac18774f527bbdff231efc837f8dd5b5b1c1ce63ddb7e26b"
+    },
+    {
+      "path": "sdk/ontology/actions/approveWatchSchedule.ts",
+      "sha256": "8ca861f4860ad98046ce0fa4c5361c20ece9bcb95c0396e29900066caa20bd5e"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateCrewMember.ts",
+      "sha256": "774a97c50b5f1778f37d24e86f188ce7e4716bdd3a2dbddd4187da1a7338d997"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateGovernorDecision.ts",
+      "sha256": "4fa4fe6b502034bb6cfbad86265ae5666e8e17194941cb0699cd2fd96e04f8f2"
+    },
+    {
+      "path": "sdk/ontology/actions/logServiceRecord.ts",
+      "sha256": "66d3c36cbe4889344db87892d272d32590cb0b4acb246e020fea40e83d013b90"
+    },
+    {
+      "path": "sdk/ontology/actions/registerEquipmentSupply.ts",
+      "sha256": "4ba8e96c9bd59dcaeed6554f9015a04e40618cb9e62b02e58540f6c937026ca2"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "bf6eb9546c4479f3c2a2c24e47ce8822074b57ea9aed319c5b2736298d653be3"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a3531973c1aea0cbc1fba397c36eb82f69647b164de3cc1c36ae080709e07b17"
+    },
+    {
+      "path": "sdk/ontology/objects/DeckCrewMember.ts",
+      "sha256": "319edaca798cfb1786edcad36536a075cac69609f140019904c655632cef31db"
+    },
+    {
+      "path": "sdk/ontology/objects/EquipmentLogisticsRecord.ts",
+      "sha256": "2d445df9fbb4a014eef10c1e6e0d30ad89fbe7313a043c7ad374b7d6895588e4"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorAuditEntry.ts",
+      "sha256": "00456bcf1abbe5017987c32ee270c50bcf8dea3d3fc23aae98e0c7001e1f6c76"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceRecord.ts",
+      "sha256": "8ce8cf1a9ac3bd0577e76c31e0a3acd0c0d1e69246f471f8747e7a5cffa17a7e"
+    },
+    {
+      "path": "sdk/ontology/objects/VesselRegistry.ts",
+      "sha256": "b16b7e923373ebf3bad27d6c6f018b0d37c1354a17715fd0a5b985cbf3d8aebc"
+    },
+    {
+      "path": "sdk/ontology/objects/WatchDutySchedule.ts",
+      "sha256": "e2f8361a4a99124ba4dfc772ce840c3abcc7ddbf374c956ab63d0c92fa8088a8"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
