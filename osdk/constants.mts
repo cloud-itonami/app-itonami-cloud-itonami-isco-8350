@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-8350" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-835-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.deckcrewscheduling" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco8350" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco8350" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Deck Crew Scheduling & Logistics Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISCO-08 8350 (Ships' Deck Crews and Related Workers) covering watch/duty scheduling, equipment logistics, and governor-gated audit governance." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/deck-crew-scheduling-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-8350 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-8350: cloud-itonami-isco-8350" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco8350ToRepositoryAnchor",
+    "fromObject": "Isco8350SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco8350ToCanonicalParent",
+    "fromObject": "Isco8350SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-8350-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "WatchDutySchedule": "scheduleId",
-  "DeckCrewMember": "crewMemberId",
-  "EquipmentLogisticsRecord": "logisticsId",
-  "GovernorAuditEntry": "auditEntryId",
-  "VesselRegistry": "vesselId",
-  "ServiceRecord": "serviceRecordId"
+  "Isco8350SchemeEntry": "schemeEntryId",
+  "Isco8350ConceptNode": "conceptNodeId",
+  "Isco8350CrosswalkEdge": "crosswalkEdgeId",
+  "Isco8350Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "approve-watch-schedule": {
-    "objectType": "WatchDutySchedule",
-    "primaryKey": "scheduleId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco8350SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "escalate-governor-decision": {
-    "objectType": "GovernorAuditEntry",
-    "primaryKey": "auditEntryId"
+  "register-concept-node": {
+    "objectType": "Isco8350ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "register-equipment-supply": {
-    "objectType": "EquipmentLogisticsRecord",
-    "primaryKey": "logisticsId"
-  },
-  "log-service-record": {
-    "objectType": "ServiceRecord",
-    "primaryKey": "serviceRecordId"
-  },
-  "deactivate-crew-member": {
-    "objectType": "DeckCrewMember",
-    "primaryKey": "crewMemberId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco8350CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

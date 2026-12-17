@@ -1,5 +1,3 @@
-export { approveWatchSchedule } from './actions/approveWatchSchedule.js';
-export { deactivateCrewMember } from './actions/deactivateCrewMember.js';
-export { escalateGovernorDecision } from './actions/escalateGovernorDecision.js';
-export { logServiceRecord } from './actions/logServiceRecord.js';
-export { registerEquipmentSupply } from './actions/registerEquipmentSupply.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

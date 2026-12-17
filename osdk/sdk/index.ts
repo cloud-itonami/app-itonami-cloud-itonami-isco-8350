@@ -1,22 +1,16 @@
-export {
-  approveWatchSchedule,
-  deactivateCrewMember,
-  escalateGovernorDecision,
-  logServiceRecord,
-  registerEquipmentSupply,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  DeckCrewMember,
-  EquipmentLogisticsRecord,
-  GovernorAuditEntry,
-  ServiceRecord,
-  VesselRegistry,
-  WatchDutySchedule,
+  RepositoryAnchor,
+  Isco8350ConceptNode,
+  Isco8350CrosswalkEdge,
+  Isco8350Receipt,
+  Isco8350SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
