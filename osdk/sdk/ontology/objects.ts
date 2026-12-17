@@ -1,6 +1,6 @@
-export { DeckCrewMember } from './objects/DeckCrewMember.js';
-export { EquipmentLogisticsRecord } from './objects/EquipmentLogisticsRecord.js';
-export { GovernorAuditEntry } from './objects/GovernorAuditEntry.js';
-export { ServiceRecord } from './objects/ServiceRecord.js';
-export { VesselRegistry } from './objects/VesselRegistry.js';
-export { WatchDutySchedule } from './objects/WatchDutySchedule.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco8350ConceptNode } from './objects/Isco8350ConceptNode.js';
+export { Isco8350CrosswalkEdge } from './objects/Isco8350CrosswalkEdge.js';
+export { Isco8350Receipt } from './objects/Isco8350Receipt.js';
+export { Isco8350SchemeEntry } from './objects/Isco8350SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WatchDutySchedule } from './WatchDutySchedule.js';
-import type { ServiceRecord } from './ServiceRecord.js';
+import type { Isco8350ConceptNode } from './Isco8350ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,35 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DeckCrewMember {
+export namespace Isco8350CrosswalkEdge {
   export type PropertyKeys =
-    | 'certificationLevel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'crewMemberId'
-    | 'crewName'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'enlistmentDate'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'iscoCode'
-    | 'scheduleId'
-    | 'serviceRecordId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly serviceRecords: $SingleLinkAccessor<ServiceRecord>;
-    readonly watchDutySchedules: $SingleLinkAccessor<WatchDutySchedule>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8350ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificationLevel: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,27 +58,15 @@ export namespace DeckCrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'CrewMemberId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly crewMemberId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'CrewName'
-     */
-    readonly crewName: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EnlistmentDate'
-     */
-    readonly enlistmentDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -90,27 +82,33 @@ export namespace DeckCrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IscoCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly iscoCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduleId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceRecordId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly serviceRecordId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +124,35 @@ export namespace DeckCrewMember {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DeckCrewMember, DeckCrewMember.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8350CrosswalkEdge, Isco8350CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeckCrewMember.Props = keyof DeckCrewMember.Props,
-  > = $Osdk.Instance<DeckCrewMember, OPTIONS, K>;
+    K extends keyof Isco8350CrosswalkEdge.Props = keyof Isco8350CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8350CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeckCrewMember.Props = keyof DeckCrewMember.Props,
+    K extends keyof Isco8350CrosswalkEdge.Props = keyof Isco8350CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DeckCrewMember extends $ObjectTypeDefinition {
+export interface Isco8350CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DeckCrewMember';
-  primaryKeyApiName: 'crewMemberId';
+  apiName: 'Isco8350CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DeckCrewMember.ObjectSet;
-    props: DeckCrewMember.Props;
-    linksType: DeckCrewMember.Links;
-    strictProps: DeckCrewMember.StrictProps;
-    requiredProps: 'crewMemberId';
-    apiName: 'DeckCrewMember';
-    description: 'An individual crew member registered under ISCO-08 8350 occupation classification.';
-    displayName: 'Deck Crew Member';
+    objectSet: Isco8350CrosswalkEdge.ObjectSet;
+    props: Isco8350CrosswalkEdge.Props;
+    linksType: Isco8350CrosswalkEdge.Links;
+    strictProps: Isco8350CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8350CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8350 concepts to external registries.';
+    displayName: 'ISCO-8350 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,25 +160,30 @@ export interface DeckCrewMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      serviceRecords: $ObjectMetadata.Link<ServiceRecord, false>;
-      watchDutySchedules: $ObjectMetadata.Link<WatchDutySchedule, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco8350ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'crewMemberId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      certificationLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,27 +193,15 @@ export interface DeckCrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrewMemberId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      crewMemberId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CrewName'
-       */
-      crewName: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EnlistmentDate'
-       */
-      enlistmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,27 +217,33 @@ export interface DeckCrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IscoCode'
+       *   display name: 'OntologyVerificationState'
        */
-      iscoCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleId'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduleId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceRecordId'
+       *   display name: 'TargetConceptCode'
        */
-      serviceRecordId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +257,21 @@ export interface DeckCrewMember extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DeckCrewMember';
+    rid: 'ri.Isco8350CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'crewMemberId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DeckCrewMember = {
+export const Isco8350CrosswalkEdge = {
   type: 'object',
-  apiName: 'DeckCrewMember',
+  apiName: 'Isco8350CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'crewMemberId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DeckCrewMember',
+    rid: 'ri.Isco8350CrosswalkEdge',
   },
-} satisfies DeckCrewMember & { internalDoNotUseMetadata: { rid: string } } as DeckCrewMember;
+} satisfies Isco8350CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8350CrosswalkEdge;
